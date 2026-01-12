@@ -15,7 +15,7 @@ Bienvenue sur le projet **CoLive**. Ce guide contient toutes les instructions po
     Créez ou modifiez vos fichiers `.env.local` (pour le développement) et `.env.test.local` (pour les tests) avec vos accès MySQL :
     ```env
     # Exemple de configuration
-    DATABASE_URL="mysql://afan0006:afan0006@mysql:3306/afan0006_colive?serverVersion=10.11.2-MariaDB&charset=utf8mb4"
+    DATABASE_URL="mysql://afan0006:afan0006@mysql:3306/afan0006_colive?serverVersion=10.2.25-MariaDB&charset=utf8mb4"
     ```
 
 ---
@@ -67,10 +67,7 @@ Le projet utilise Codeception pour les tests fonctionnels.
 ```bash
     # Lancer l'intégralité de la suite de tests
     php vendor/bin/codecept run
-    
-    # Lancer spécifiquement les tests Host Reviews
-    php vendor/bin/codecept run tests/Controller/Host_reviews/Host_reviewsCest.php
-```
+  ```
 
 ## 5. Lancer le Projet
 Démarrez le serveur local Symfony :
