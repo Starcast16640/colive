@@ -15,7 +15,7 @@ Bienvenue sur le projet **CoLive**. Ce guide contient toutes les instructions po
     Créez ou modifiez vos fichiers `.env.local` (pour le développement) et `.env.test.local` (pour les tests) avec vos accès MySQL :
     ```env
     # Exemple de configuration
-    DATABASE_URL="mysql://afan0006:afan0006@mysql:3306/afan0006_colive?serverVersion=10.2.25-MariaDB&charset=utf8mb4"
+    DATABASE_URL="mysql://afan0006:MON_CODE@mysql:3306/afan0006_colive?serverVersion=10.2.25-MariaDB&charset=utf8mb4"
     ```
 
 ---
@@ -49,8 +49,14 @@ Pour remplir la base de DÉVELOPPEMENT :
 ## 3. Comptes de Test
 Le système génère des dizaines d'utilisateurs aléatoires, mais un compte statique est toujours créé pour faciliter la connexion durant le développement et les tests :
 
-- Email	             ```test@example.com```
-- Mot de passe	     ```password```
+- Email	             
+```
+test@example.com
+```
+- Mot de passe	     
+```
+password
+```
 
 ## 4. Lancement des Tests
 Le projet utilise Codeception pour les tests fonctionnels.
