@@ -8,7 +8,7 @@ Bienvenue sur le projet **CoLive**. Ce guide contient toutes les instructions po
 
 1.  **Cloner le projet** :
     ```bash
-    git clone https://github.com/votre-compte/colive.git
+    git clone https://iut-info.univ-reims.fr/gitlab/afan0006/sae3-01.git
     ```
 2. **Installer les dépendances PHP via Composer** :
     ```bash
