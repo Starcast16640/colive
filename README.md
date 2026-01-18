@@ -6,80 +6,64 @@ Bienvenue sur le projet **CoLive**. Ce guide contient toutes les instructions po
 
 ## 1. Installation du projet
 
-1.  **Cloner le projet** et installer les dépendances PHP via Composer :
+1.  **Cloner le projet** :
+    ```bash
+    git clone https://github.com/votre-compte/colive.git
+    ```
+2. **Installer les dépendances PHP via Composer** :
     ```bash
     composer install
     ```
 
-2.  **Configuration des bases de données** :
-    Créez ou modifiez vos fichiers `.env.local` (pour le développement) et `.env.test.local` (pour les tests) avec vos accès MySQL :
-    ```env
-    # Exemple de configuration
-    DATABASE_URL="mysql://afan0006:MON_CODE@mysql:3306/afan0006_colive?serverVersion=10.2.25-MariaDB&charset=utf8mb4"
+3. **Configuration des bases de données** :
+   Copiez le fichier d'environnement et modifiez la ligne DATABASE_URL avec vos accès locaux :
+    ```bash
+    cp .env .env.local
     ```
+4. **Ajout de la liaison avec la base de donnée** :
+   Dans .env.local, modifiez la ligne comme ceci
+    ````env
+   DATABASE_URL="mysql://USER:PASSWORD@127.0.0.1:3306/colive?serverVersion=8.0"
+    ````
+5. **Initialiser la base de données**
+    ````bash
+   php bin/console doctrine:database:create
+   php bin/console doctrine:migrations:migrate --no-interaction
+   ````
+6. **Charger les données de test (Fixtures)** :
+   Cette étape crée automatiquement des annonces, des avis et les comptes utilisateurs par défaut (dont l'admin).
+    ````bash
+   php bin/console doctrine:fixtures:load --no-interaction
+    ````
+---
+
+## Identifiants de test
+
+Grâce aux fixtures, vous pouvez vous connecter immédiatement avec les comptes suivants :
+
+| Rôle | Email | Mot de passe |
+| :--- | :--- | :--- |
+| **Administrateur** | `admin@colive.com` | `admin` |
+| **Étudiant** | `test@example.com` | `password` |
+
+- **Accès Admin** : Le dashboard de modération est accessible sur [http://localhost:8000/admin/dashboard](http://localhost:8000/admin/dashboard).
 
 ---
 
-## 2. Gestion de la Base de Données
+## Exécuter les Tests
 
-Si vous venez de récupérer le projet ou si le schéma de la base est incohérent, suivez cette procédure pour repartir sur une base propre.
+Le projet inclut une suite de tests fonctionnels avec **Codeception** pour garantir la sécurité et le bon fonctionnement de la modération.
 
-### A. Réinitialisation du Schéma (Reset complet)
-En cas de conflit, il est conseillé de vider le dossier `migrations/` (ne gardez que le fichier `.gitignore`) avant de générer une migration unique :
-
+### Préparer la base de test :
 ```bash
-    # 1. On supprime toutes les tables existantes
-    php bin/console doctrine:schema:drop --force --full-database
-    
-    # 2. On génère une migration "propre" basée sur les entités actuelles
-    php bin/console make:migration
-    
-    # 3. On applique la migration pour créer les tables sur la base DEV
-    php bin/console doctrine:migrations:migrate --no-interaction
+php bin/console doctrine:database:create --env=test
+php bin/console doctrine:schema:create --env=test
 ```
 
-### B. Génération des données (Fixtures & Factories)
-Nous utilisons Zenstruck Foundry pour peupler la base avec des données aléatoires (Faker).
-
-Pour remplir la base de DÉVELOPPEMENT :
+## Démarrer le serveur
+Utilisez le serveur local de Symfony pour lancer l'application :
 ```bash
-    php bin/console doctrine:fixtures:load --no-interaction
+composer start
 ```
+L'application est maintenant disponible sur http://localhost:8000
 
-## 3. Comptes de Test
-Le système génère des dizaines d'utilisateurs aléatoires, mais un compte statique est toujours créé pour faciliter la connexion durant le développement et les tests :
-
-- Email	             
-```
-test@example.com
-```
-- Mot de passe	     
-```
-password
-```
-
-## 4. Lancement des Tests
-Le projet utilise Codeception pour les tests fonctionnels.
-
-1. Préparer la base de test
-   Assurez-vous que la base de test est synchronisée avec vos dernières entités :
-
-```bash
-    php bin/console doctrine:schema:update --force --env=test
-    php bin/console doctrine:fixtures:load --env=test --no-interaction
-```
-2. Exécuter les tests
-
-```bash
-    # Lancer l'intégralité de la suite de tests
-    php vendor/bin/codecept run
-  ```
-
-## 5. Lancer le Projet
-Démarrez le serveur local Symfony :
-
-```bash
-    composer start
-```
-
-Accès URL : http://localhost:8000
