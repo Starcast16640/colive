@@ -65,5 +65,6 @@ Utilisez le serveur local de Symfony pour lancer l'application :
 ```bash
 composer start
 ```
-L'application est maintenant disponible sur http://localhost:8000
+- L'application est maintenant disponible sur http://localhost:8000
+- Lien de l'application en ligne sur la VM : http://10.31.33.84/
 
